@@ -1,2 +1,5 @@
 .DS_Store
 node_modules/
+
+# Local specs; they live in the working tree, not the remote.
+docs/specs/

@@ -1,134 +1,137 @@
 openapi: 3.1.0
 info:
   title: CentarisOne API
-  version: "2026-12-10"
-  description: |
-    CentarisOne HTTP API contract.
-
-    This repository is the single source of truth for the public contract. SDKs,
-    the Terraform provider, and the CLI generate from this file. The starter
-    document in this commit describes the session endpoint only.
-  contact:
-    name: CentarisOne
-    url: https://centarisone.com
+  description: 'CentarisOne HTTP API. Send an API key as `Authorization: Bearer <key>`. Test keys start with `sk_test_`. Live keys start with `sk_live_`.'
   license:
     name: Proprietary
     identifier: LicenseRef-Proprietary
+  version: 2026-12-11
 servers:
-  - url: https://api.centarisone.com
-    description: Production
-security:
-  - bearerAuth: []
-tags:
-  - name: auth
-    description: Session and sign-in operations.
+- url: https://api.centarisone.com
+  description: CentarisOne API
 paths:
   /v1/auth/session:
     get:
-      operationId: getSession
-      summary: Get the current session
-      description: |
-        Return the session that belongs to the bearer token. The session shows
-        the account email and when the session stops being valid.
       tags:
-        - auth
+      - auth
+      summary: GET /v1/auth/session
+      operationId: getCurrentSession
       responses:
-        "200":
-          description: The current session.
+        '200':
+          description: The session for this API key.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Session"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
+                $ref: '#/components/schemas/Session'
+        '401':
+          description: The API key is missing or not valid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicErrorBody'
+        '403':
+          description: The API key is revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicErrorBody'
+      security:
+      - bearerAuth: []
+  /v1/status:
+    get:
+      tags:
+      - status
+      summary: GET /v1/status
+      operationId: getAPIStatus
+      responses:
+        '200':
+          description: The service is up for this API key.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiStatus'
+        '401':
+          description: The API key is missing or not valid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicErrorBody'
+        '403':
+          description: The API key is revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicErrorBody'
+      security:
+      - bearerAuth: []
 components:
+  schemas:
+    ApiStatus:
+      type: object
+      required:
+      - object
+      - status
+      - environment
+      properties:
+        environment:
+          type: string
+          description: '`test` or `live`, taken from the API key.'
+        object:
+          type: string
+          description: Fixed object name.
+        status:
+          type: string
+          description: Service status for this key.
+    PublicErrorBody:
+      type: object
+      required:
+      - type
+      - code
+      - message
+      - request_id
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        param:
+          type:
+          - string
+          - 'null'
+        request_id:
+          type: string
+        type:
+          type: string
+          description: Error family, for example `authentication_error`.
+    Session:
+      type: object
+      required:
+      - object
+      - id
+      - environment
+      - created_at
+      properties:
+        created_at:
+          type: string
+          description: When the API key was created, RFC 3339.
+        environment:
+          type: string
+          description: '`test` or `live`, taken from the API key.'
+        id:
+          type: string
+          description: Session id (`ses_`).
+        object:
+          type: string
+          description: Fixed object name.
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
-      bearerFormat: JWT
-      description: |
-        Send `Authorization: Bearer <token>`. Test keys start with `co_test_`.
-        Live keys start with `co_live_`.
-  schemas:
-    Session:
-      type: object
-      description: An authenticated CentarisOne session.
-      properties:
-        object:
-          type: string
-          const: session
-          description: Fixed object name.
-        id:
-          type: string
-          description: Session identifier.
-          example: ses_01example
-        email:
-          type: string
-          format: email
-          description: Email of the signed-in account.
-          example: user@example.com
-        created_at:
-          type: string
-          format: date-time
-          description: Time the session started, in RFC 3339 format.
-        expires_at:
-          type: string
-          format: date-time
-          description: Time the session stops being valid, in RFC 3339 format.
-      required:
-        - object
-        - id
-        - email
-      example:
-        object: session
-        id: ses_01example
-        email: user@example.com
-        created_at: "2026-12-10T00:00:00Z"
-        expires_at: "2026-12-11T00:00:00Z"
-    ErrorResponse:
-      type: object
-      description: Error returned for a failed request.
-      properties:
-        type:
-          type: string
-          description: Error family.
-          example: invalid_request_error
-        code:
-          type: string
-          description: Machine-readable error code.
-          example: unauthorized
-        message:
-          type: string
-          description: Human-readable error message.
-          example: The bearer token is missing or not valid.
-        param:
-          type:
-            - string
-            - "null"
-          description: Parameter that caused the error, when one applies.
-          example: null
-        request_id:
-          type: string
-          description: Request identifier for support.
-          example: req_01example
-      required:
-        - type
-        - code
-        - message
-        - request_id
-  responses:
-    Unauthorized:
-      description: The bearer token is missing or not valid.
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/ErrorResponse"
-    InternalServerError:
-      description: The server failed to handle the request.
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/ErrorResponse"
+      description: Secret API key. Test keys start with `sk_test_`. Live keys start with `sk_live_`.
+security:
+- bearerAuth: []
+tags:
+- name: status
+  description: Service status for the calling API key.
+- name: auth
+  description: The session that belongs to the calling API key.

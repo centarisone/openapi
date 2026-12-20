@@ -13,16 +13,16 @@ Terraform provider, and the CLI generate from this file.
 | Base URL | `https://api.centarisone.com` |
 | Auth | `Authorization: Bearer <token>` |
 
-`openapi.yaml` is generated from the core server later. After that generator
-exists, do not edit `openapi.yaml` by hand. This starter file is the first
-commit.
+`openapi.yaml` is generated from the core server (`centarisone`) with
+`cargo run --bin export_openapi -- public ../openapi/openapi.yaml`. Do not edit
+`openapi.yaml` by hand; change the server and regenerate it.
 
 ## API keys
 
 | Prefix | Use |
 | --- | --- |
-| `co_test_` | Test keys. No production data. |
-| `co_live_` | Live keys. Real data. |
+| `sk_test_` | Test secret keys. No production data. |
+| `sk_live_` | Live secret keys. Real data. |
 
 Both key types use the same host (`https://api.centarisone.com`). The prefix
 selects the data set.

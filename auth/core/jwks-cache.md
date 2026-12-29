@@ -17,7 +17,9 @@ Rules:
 - Anyone can send a token with a made-up `kid`, so these re-fetches have a limit: after one that was
   triggered by an unknown `kid`, the next such re-fetch is at least 10 seconds later, for all `kid`s
   together. A lookup in between that needs one fails at once as an unknown key, and its `kid` is not
-  remembered as missing. The first fetch and a fetch after the TTL do not count.
+  remembered as missing. While a fetch is running, a lookup that needs one waits for that fetch and
+  takes its answer, and never starts another after it: right after a rotation, many good tokens carry
+  a `kid` that only this fetch brings. The first fetch and a fetch after the TTL do not count.
 - A `kid` over 256 bytes is an unknown key without a fetch. The list of `kid`s known to be missing has
   a limit too (about 1000).
 - An answer without one usable RSA key is a failed fetch: the set before it stays. After a failed

@@ -56,6 +56,10 @@ A callback with `error` instead of `code` is checked in the same way first: `che
 state, iss)` is check 1 without the code. Until it passes, the application ignores the callback and
 keeps the attempt; otherwise anyone could cancel a sign-in with a link.
 
+The application takes the attempt out of its store in one step, after `check_callback` and before
+`exchange_code`. A callback that the browser sends twice then finds no attempt; sending its code a
+second time would end the sign-in.
+
 After the sign-in the application gives the browser a new session ID.
 
 ## Talking to the endpoints

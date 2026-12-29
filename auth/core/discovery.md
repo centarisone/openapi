@@ -22,7 +22,9 @@ before it uses any other field. The two are equal as strings, except for one `/`
 
 An SDK reads the document on the first call that needs it, not when a client is made, so that an
 application can start while CentarisOne is down. It keeps the document for 1 hour. When reading it
-again fails, it goes on with the old one and tries again after a minute.
+again fails, it goes on with the old one and tries again after a minute. One caller reads it again;
+the others use the old one meanwhile. A token check needs the document only to fetch keys, so with
+keys that are still fresh it neither reads nor waits for it.
 
 The issuer is `https`. Plain `http` is accepted for `127.0.0.1`, `[::1]` and `localhost` only. This
 holds for everything that takes an issuer: both sign-in clients, the token check and the permission

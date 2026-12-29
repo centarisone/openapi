@@ -20,8 +20,12 @@ secret, that one never takes one.
 
 `begin_login` returns an attempt: the address for the browser, `state`, `nonce`, `code_verifier` and
 `redirect_uri`. The callback is another request, often on another machine, so the application can
-store the attempt and make it again from what it stored. Its debug output shows none of the four
-secrets.
+store the attempt and make it again from what it stored. It also names the issuer and `client_id` it
+was made for. Its debug output shows no secret.
+
+The attempt must be tied to the browser that started it, for example with its key in a cookie that is
+`HttpOnly`, `Secure` and `SameSite=Lax`. Finding it by the `state` of the callback alone is not enough:
+then a link from somebody else signs the person in to that somebody's account.
 
 The address is `authorization_endpoint` with `response_type=code`, `client_id`, `redirect_uri`,
 `scope`, `state`, `nonce`, `code_challenge` and `code_challenge_method=S256`. Optional:
@@ -30,14 +34,15 @@ The address is `authorization_endpoint` with `response_type=code`, `client_id`, 
 - `idp_hint`, `login_hint` and `prompt`, sent as given.
 
 `scope` is `openid email profile offline_access` unless the caller gives its own, which must hold
-`openid`. `testcases/authorize-url.json` gives the input and every parameter to expect, no more.
+`openid` as a word of its own. The desktop client has the same default and rule. `testcases/authorize-url.json` gives the input and every parameter to expect, no more.
 
 ## Callback
 
-`exchange_code(attempt, code, state, iss?)`, in this order:
+`exchange_code(attempt, code, state, iss)`, in this order:
 
-1. `state` is the attempt's, compared in constant time, and `iss`, when the callback has it, is the
-   configured issuer (one `/` at the end aside). Otherwise no request goes out.
+1. The attempt is for this issuer and `client_id`. `state` is the attempt's, compared in constant time.
+   `iss` is there and is the configured issuer (one `/` at the end aside). `code` is not empty.
+   Otherwise no request goes out.
 2. One `POST` to `token_endpoint` with `grant_type=authorization_code`, `code`, `redirect_uri` and
    `code_verifier`.
 3. The ID token by [id-token.md](../verify/id-token.md).
@@ -46,6 +51,12 @@ The address is `authorization_endpoint` with `response_type=code`, `client_id`, 
 
 It returns the claims of both and the access, ID and refresh token. There is a refresh token only
 when `offline_access` was given.
+
+A callback with `error` instead of `code` is checked in the same way first: `check_callback(attempt,
+state, iss)` is check 1 without the code. Until it passes, the application ignores the callback and
+keeps the attempt; otherwise anyone could cancel a sign-in with a link.
+
+After the sign-in the application gives the browser a new session ID.
 
 ## Talking to the endpoints
 
@@ -57,17 +68,25 @@ when `offline_access` was given.
 - Discovery and the keys are fetched before a code or refresh token is sent, so none is spent when the
   answer could not be checked. If the check of the answer fails all the same, the call fails and
   returns no token, and the person signs in again.
+- `unavailable` says whether the request with the code or refresh token went out. Before it, nothing
+  is used up and the call can be made again. After it, the code or token may be used up: the person
+  signs in again, and nobody sends it a second time.
+- Where the language lets a caller cancel, a cancelled call does not stop a request with a code or
+  refresh token that is already going out; only the time limit does.
 - `testcases/token-response.json` gives the status and body of an answer and the outcome:
   `tokens`, `invalid_grant` (the person signs in again), `invalid_client` (the secret or `client_id`
-  is wrong), `unavailable` (429, 5xx), or `unexpected` (anything else, also a 200 without an access
-  token or without `token_type` Bearer). A failed connection is `unavailable`. An error can show the OAuth `error` code, never the
-  body.
+  is wrong), `unavailable` (429, 5xx, a failed connection), or `unexpected` (anything else, also a 200 without an access
+  token or without `token_type` Bearer, or a body over 1 MiB). An error can show the OAuth `error` code, never the body.
+- `expires_in` may be absent. One that is not a whole number from 0 up counts as absent.
+- Beyond the reasons of [access-token.md](../verify/access-token.md), an access token is refused as
+  `wrong_client` or `wrong_subject` in step 4.
+- The time limit covers the connection and TLS too. Where DNS is not covered, the SDK says so.
 
 ## After sign-in
 
 - `refresh(refresh_token)`: returns a new access and refresh token, and checks the access token as
-  in step 4 except the comparison with an ID token, which this answer does not hold. An answer
-  without a new refresh token is `unexpected`. The old one is used up: using it again ends the whole
+  in step 4 except the comparison with an ID token. The ID token in this answer is not used. An answer
+  without a refresh token, or with the old one, is `unexpected`. The old one is used up: using it again ends the whole
   sign-in. So the application stores the new one before anything else, and lets one refresh run at a
   time for each sign-in.
 - `revoke(refresh_token)`: `POST` to `revocation_endpoint` with `token` and

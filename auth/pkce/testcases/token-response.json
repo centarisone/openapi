@@ -123,5 +123,41 @@
     "status": 400,
     "body": "no",
     "outcome": "unexpected"
+  },
+  {
+    "name": "no_expires_in",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
+  },
+  {
+    "name": "expires_in_as_text",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\", \"expires_in\": \"900\"}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
+  },
+  {
+    "name": "expires_in_with_a_fraction",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\", \"expires_in\": 900.5}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
+  },
+  {
+    "name": "expires_in_below_zero",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\", \"expires_in\": -1}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
   }
 ]

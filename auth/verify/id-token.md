@@ -14,9 +14,14 @@ not is the reason:
 3. `wrong_issuer`: `iss` is the configured issuer.
 4. `wrong_audience`: `aud` is the string `client_id`. A list is refused, also one that holds it.
 5. `expired`: `exp` is a number later than now. No leeway. A token without `exp` is refused.
-6. `wrong_nonce`: `nonce` is the attempt's nonce, compared in constant time. A token without one is
+6. `not_yet_valid`: `nbf`, when it is there, is a number not later than now.
+7. `wrong_nonce`: `nonce` is the attempt's nonce, compared in constant time. A token without one is
    refused.
-7. `no_subject`: `sub` is a string that is not empty.
+8. `no_subject`: `sub` is a string that is not empty.
+
+Other claims never refuse the token. `email`, `email_verified`, `name`, `org_id`, `sid`, `auth_time`,
+`iat` and `organizations` (a list of `organization_number`, `slug` and `name`) are given to the caller
+when they have the right type, and are absent when they do not.
 
 `aud` differs by token: an ID token is for the application (`client_id`), an access token for the
 project. Never check one by the rule of the other.
@@ -24,4 +29,4 @@ project. Never check one by the rule of the other.
 ## Cases
 
 The file gives `configured_issuer`, `client_id`, `nonce`, `now` and `jwks` for all cases. Each case
-gives a `token` and `outcome: "ok"` with the `claims`, or `outcome: "rejected"` with the `reason`.
+gives a `token` and `outcome: "ok"` with the `claims` that the caller gets, or `outcome: "rejected"` with the `reason`.

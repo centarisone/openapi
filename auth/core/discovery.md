@@ -14,11 +14,19 @@ A discovery document is a JSON object. The fields a client needs:
 Two more fields are read when present: `revocation_endpoint` and `end_session_endpoint`.
 
 Every endpoint must have the origin of `issuer`: the same scheme, host and port. A document that
-names another origin is refused, because codes, refresh tokens and client secrets go to these
+names another origin is refused, and so is one whose host is not plain ASCII, because codes, refresh tokens and client secrets go to these
 addresses.
 
 Comparing `issuer` with the configured issuer is done by the caller that fetched the document,
 before it uses any other field. The two are equal as strings, except for one `/` at the end.
+
+An SDK reads the document on the first call that needs it, not when a client is made, so that an
+application can start while CentarisOne is down. It keeps the document for 1 hour. When reading it
+again fails, it goes on with the old one and tries again after a minute.
+
+The issuer is `https`. Plain `http` is accepted for `127.0.0.1`, `[::1]` and `localhost` only. This
+holds for everything that takes an issuer: both sign-in clients, the token check and the permission
+check.
 
 Unknown fields are ignored (forward compatible). A document missing any of the four required
 fields is a parse error: the client must not fall back to a guessed URL.

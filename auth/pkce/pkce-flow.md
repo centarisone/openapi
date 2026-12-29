@@ -31,12 +31,23 @@ actually carried back:
    callback must not spend the authorization code.
 2. Only once `state` matches does it POST to the token endpoint: `code`, `redirect_uri` (must be
    the same one from the attempt), `code_verifier`, `grant_type=authorization_code`. No client
-   secret: this package targets clients that cannot hold one.
+   secret: this package targets clients that cannot hold one. `client_id` goes in the form.
    One request, with no retry and no redirect: a code works once.
 3. The ID token that comes back is checked by [id-token.md](../verify/id-token.md), with the
    attempt's nonce. Which check failed is part of the error.
-4. A callback that carries `iss` (RFC 9207) must carry the configured issuer. This is checked with
-   `state`, before any network call.
+4. The callback carries `iss` (RFC 9207), which must be the configured issuer. This is checked with
+   `state`, before any network call. A callback without it is refused.
+
+The attempt also names the issuer and `client_id` it was made for, and another client refuses it.
+Scopes, the empty code, the errors and the callback with an error follow
+[web-client.md](web-client.md).
+
+## A listener on the person's machine
+
+An SDK that brings one waits until its deadline for the real callback: `GET` on the path of
+`redirect_uri`, with one `state` equal to the attempt's. It answers 404 to anything else and goes on
+waiting, so a stray request, a silent connection or another program cannot end the sign-in. The
+deadline covers the whole wait, whatever a connection does.
 
 ## Cases
 

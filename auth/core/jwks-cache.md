@@ -14,6 +14,16 @@ Rules:
   cache does not retry in a loop, and it does not trust a key it was never told about. A kid
   confirmed missing this way is itself cached: a repeated lookup of the *same* unknown `kid`
   within the TTL window is a cache hit (a confirmed miss), not another re-fetch.
+- Anyone can send a token with a made-up `kid`, so these re-fetches have a limit: after one that was
+  triggered by an unknown `kid`, the next such re-fetch is at least 10 seconds later, for all `kid`s
+  together. A lookup in between that needs one fails at once as an unknown key, and its `kid` is not
+  remembered as missing. The first fetch and a fetch after the TTL do not count.
+- A `kid` over 256 bytes is an unknown key without a fetch. The list of `kid`s known to be missing has
+  a limit too (about 1000).
+- An answer without one usable RSA key is a failed fetch: the set before it stays. After a failed
+  fetch, a lookup in the next second that needs a fetch gets the same failure without one. A failed
+  fetch is not "unknown key": the caller sees that CentarisOne cannot be reached.
+- One fetch runs at a time. A lookup that the cache can answer never waits for it.
 - Once the TTL has elapsed, the next lookup re-fetches even if the `kid` it wants was already in
   the stale set (rotation may have removed it).
 

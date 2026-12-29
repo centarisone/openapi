@@ -19,13 +19,18 @@ Outcomes:
 - `bad_signature`: the `kid` and `alg` match a key, but the signature does not verify (tampered
   payload, tampered signature, or signed by a different key than the one the `kid` claims).
 - `malformed`: the token is not three base64url segments, or a segment is not valid JSON/base64.
+  Strict: no `=` padding, UTF-8 only, header and claims are JSON objects, and no number that a
+  64-bit float cannot hold (`1e999`, `Infinity`, `NaN`). A header with `crit` is malformed too:
+  CentarisOne sends none, and one that is not understood must be refused (RFC 7515).
+
+`malformed` and `unsupported_alg` are decided before a key is looked up, so such a token never causes
+a fetch.
 
 ## Fixture key
 
 `testcases/jwt-verify.json` carries one JWK Set (`jwks`) with two RS256 keys, `kid` `"test-1"`
 and `"test-2"`. Every token in the fixture is signed by a fixed TEST private key that exists
-only to mint these fixtures (regenerate with `cargo run -p centarisone-core --example
-gen_fixtures`, from `rust/`), never a production key. The private key itself is not in the
+only to mint these fixtures, never a production key. The private key itself is not in the
 fixture, only the public JWK Set and the resulting tokens.
 
 ## Cases

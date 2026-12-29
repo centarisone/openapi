@@ -11,7 +11,10 @@ Spec version: 0.2.0
 - 0.1.0: first version.
 
 Request: `Authorization: Bearer <user access token>`, JSON body
-`{"permission", "resource": {"type", "id", "attributes"}, "context"}`.
+`{"permission", "resource": {"type", "id", "attributes"}, "context"}`. `resource` and `context` may be
+left out.
+
+A token that is empty, or holds anything but visible ASCII, is `unauthorized` without a request.
 
 Response: a `voc-http`-style envelope wraps the decision in `data`. Both an allow and a deny
 are HTTP `200`:
@@ -22,8 +25,13 @@ are HTTP `200`:
 
 - `data.allowed`: `bool`.
 - `data.reason`: one of `role`, `policy`, `denied_by_policy`, `no_grant`.
-- `data.by`: present when `reason` is `role` or `policy` (the role key or policy name); absent
-  otherwise.
+- `data.by`: the role key or policy name when `reason` is `role`, `policy` or `denied_by_policy`;
+  absent for `no_grant`. An answer is not refused over it.
+- The answer is a decision only when `type` and `code` are `success`, `allowed` is a boolean, and the
+  two agree: `role` and `policy` allow, `denied_by_policy` and `no_grant` deny. Anything else is
+  `unexpected`.
+- A denial must not look like a yes in the language: a decision itself is not usable as a condition,
+  only its `allowed`, where the language lets the SDK say so.
 
 Non-200 is never a decision, always a rejection of the *call itself*:
 

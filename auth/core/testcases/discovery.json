@@ -176,5 +176,25 @@
       "jwks_uri": "https://auth.example.com/oauth/v2/keys"
     },
     "error": true
+  },
+  {
+    "name": "host_with_a_lookalike_letter",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.exampl\u0435.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+    },
+    "error": true
+  },
+  {
+    "name": "host_with_a_capital_dotted_i",
+    "document": {
+      "issuer": "https://id.example.com",
+      "authorization_endpoint": "https://id.example.com/a",
+      "token_endpoint": "https://\u0130d.example.com/t",
+      "jwks_uri": "https://id.example.com/k"
+    },
+    "error": true
   }
 ]

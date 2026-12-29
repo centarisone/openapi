@@ -20,12 +20,27 @@ permissions[]`) returned, only when **all** of:
    ID project"). A correctly-signed, unexpired token issued for a *different* project must still
    be rejected: this is what stops cross-project audience confusion, where a token meant for one
    product's API would otherwise verify unchanged against another's.
-5. `exp` is in the future relative to the time the check runs.
+5. `exp` is a number later than now, without leeway. A token without it counts as expired.
+6. `nbf`, when it is there, is a number not later than now.
+7. `sub` and `client_id` are text and not empty; `jti`, `scope` and `sid` are text (`sid` is empty for
+   a service account); `iat` is a number. `email`, `name`, `org_id`, `roles` and `permissions` may be
+   absent, but have the right type when they are there.
+
+The checks run in this order and the first that fails is the reason. An absent `iss` or `aud`, or an
+`aud` that is a list, fails check 3 or 4. The verifier refuses to be made without an audience.
 
 Any other case is a rejection, with a reason a caller can branch on: `signature` (core's
 `unknown_kid` / `unsupported_alg` / `bad_signature` / `malformed`, all collapsed, since a caller
 does not need the subtype to decide "reject"), `wrong_typ`, `wrong_issuer`, `wrong_audience`,
-`expired`.
+`expired`, `not_yet_valid`, `malformed_claims`. Keys that cannot be fetched are not a rejection of the
+token: an API answers 503 then, not 401.
+
+## What roles and permissions mean
+
+They hold the grants without a condition, for the organization in `org_id`, as they were when the
+token was issued. They know nothing of policies: a permission that a deny policy takes away is still
+in the list, and a grant with a condition is not there at all. A project that uses conditions or
+policies asks the [permission check](authz-check.md) and does not decide from these claims.
 
 ## Cases
 

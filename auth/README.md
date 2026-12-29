@@ -2,7 +2,7 @@
 
 The behavior that every Centarisone SDK shares, and the test vectors that each must pass. This folder is its only source. Moved from `centarisone-auth/spec` at commit `71254bf`.
 
-Version: 0.3.0
+Version: 0.4.0
 
 | Folder | Holds |
 | --- | --- |
@@ -18,6 +18,10 @@ Version: 0.3.0
 
 ## Versions
 
+- 0.4.0: after the first security and code reviews. Made-up key IDs no longer cause a fetch each. `iss`
+  is required on the callback, and an attempt belongs to one client. `https` everywhere. Discovery is
+  read on first use and again every hour. `nbf`, `crit`, padding and numbers without a value are
+  refused. The rules for claims that are absent or of a wrong type are written down.
 - 0.3.0: ID tokens are checked for issuer, audience, expiry and subject, not only signature and nonce. Endpoints must be on the issuer's origin. Sign-in for web applications.
 - 0.2.0: the envelope of the permission check has `type` and lowercase codes.
 - 0.1.0: first version.

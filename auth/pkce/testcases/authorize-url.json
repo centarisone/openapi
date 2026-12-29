@@ -1,0 +1,139 @@
+[
+  {
+    "name": "defaults",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+    },
+    "params": {
+      "response_type": "code",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "scope": "openid email profile offline_access",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+      "code_challenge_method": "S256"
+    }
+  },
+  {
+    "name": "organization",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+      "organization_number": "0012345678901234"
+    },
+    "params": {
+      "response_type": "code",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "scope": "openid email profile offline_access",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+      "code_challenge_method": "S256",
+      "organization_number": "0012345678901234"
+    }
+  },
+  {
+    "name": "all_options",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+      "scope": "openid email",
+      "idp_hint": "google",
+      "login_hint": "a+b@example.com",
+      "prompt": "login"
+    },
+    "params": {
+      "response_type": "code",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "scope": "openid email",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+      "code_challenge_method": "S256",
+      "idp_hint": "google",
+      "login_hint": "a+b@example.com",
+      "prompt": "login"
+    }
+  },
+  {
+    "name": "organization_too_short",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+      "organization_number": "123"
+    },
+    "error": true
+  },
+  {
+    "name": "organization_not_digits",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+      "organization_number": "12345678901234ab"
+    },
+    "error": true
+  },
+  {
+    "name": "organization_in_other_digits",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+      "organization_number": "\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661\u0661"
+    },
+    "error": true
+  },
+  {
+    "name": "scope_without_openid",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+      "scope": "email profile"
+    },
+    "error": true
+  },
+  {
+    "name": "scope_that_only_contains_the_word",
+    "input": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+      "redirect_uri": "https://app.example.com/callback?tenant=1",
+      "state": "state-1",
+      "nonce": "nonce-1",
+      "code_verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+      "scope": "openid2 email"
+    },
+    "error": true
+  }
+]

@@ -17,6 +17,11 @@ Terraform provider, and the CLI generate from this file.
 `cargo run --bin export_openapi -- public ../openapi/openapi.yaml`. Do not edit
 `openapi.yaml` by hand; change the server and regenerate it.
 
+## Auth contract
+
+[`auth/`](./auth/README.md) holds how SDKs sign people in and check tokens, with test vectors that
+every SDK passes. It is written by hand and is the only source of these rules.
+
 ## API keys
 
 | Prefix | Use |
@@ -71,7 +76,7 @@ GitHub repository page.
 | --- | --- | --- |
 | `centarisone-go` | Go | Yes |
 | `centarisone-ts` | TypeScript | Yes |
-| `centarisone-py` | Python | Yes |
+| `centarisone-python` | Python | Yes |
 | `centarisone-rust` | Rust | Yes |
 | `centarisone-ruby` | Ruby | Yes |
 | `terraform-provider-centarisone` | Go (Terraform) | Yes |
@@ -88,6 +93,7 @@ other SDK repos join the fanout when they exist.
 ├── .github/workflows/dispatch.yml   # release-please and SDK fanout
 ├── .github/workflows/lint.yml       # Redocly lint
 ├── .release-please-manifest.json
+├── auth/                            # sign-in and token rules, with vectors
 ├── index.html                       # Scalar reference page
 ├── openapi.yaml                     # the contract
 ├── README.md

@@ -1,0 +1,200 @@
+[
+  {
+    "name": "full_document",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+      "response_types_supported": [
+        "code"
+      ],
+      "scopes_supported": [
+        "openid",
+        "email",
+        "profile",
+        "offline_access"
+      ]
+    },
+    "issuer": "https://auth.example.com",
+    "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+    "token_endpoint": "https://auth.example.com/oauth/v2/token",
+    "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+  },
+  {
+    "name": "unknown_fields_ignored",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+      "some_future_field": {
+        "nested": true
+      }
+    },
+    "issuer": "https://auth.example.com",
+    "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+    "token_endpoint": "https://auth.example.com/oauth/v2/token",
+    "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+  },
+  {
+    "name": "missing_jwks_uri",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token"
+    },
+    "error": true
+  },
+  {
+    "name": "missing_issuer",
+    "document": {
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+    },
+    "error": true
+  },
+  {
+    "name": "not_an_object",
+    "document": "not an object",
+    "error": true
+  },
+  {
+    "name": "optional_endpoints",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+      "revocation_endpoint": "https://auth.example.com/oauth/v2/revoke",
+      "end_session_endpoint": "https://auth.example.com/oidc/v1/end_session"
+    },
+    "issuer": "https://auth.example.com",
+    "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+    "token_endpoint": "https://auth.example.com/oauth/v2/token",
+    "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+    "revocation_endpoint": "https://auth.example.com/oauth/v2/revoke",
+    "end_session_endpoint": "https://auth.example.com/oidc/v1/end_session"
+  },
+  {
+    "name": "authorization_endpoint_on_another_host",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://evil.example.com/x",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+      "revocation_endpoint": "https://auth.example.com/oauth/v2/revoke",
+      "end_session_endpoint": "https://auth.example.com/oidc/v1/end_session"
+    },
+    "error": true
+  },
+  {
+    "name": "token_endpoint_on_another_host",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://evil.example.com/x",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+      "revocation_endpoint": "https://auth.example.com/oauth/v2/revoke",
+      "end_session_endpoint": "https://auth.example.com/oidc/v1/end_session"
+    },
+    "error": true
+  },
+  {
+    "name": "jwks_uri_on_another_host",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://evil.example.com/x",
+      "revocation_endpoint": "https://auth.example.com/oauth/v2/revoke",
+      "end_session_endpoint": "https://auth.example.com/oidc/v1/end_session"
+    },
+    "error": true
+  },
+  {
+    "name": "revocation_endpoint_on_another_host",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+      "revocation_endpoint": "https://evil.example.com/x",
+      "end_session_endpoint": "https://auth.example.com/oidc/v1/end_session"
+    },
+    "error": true
+  },
+  {
+    "name": "end_session_endpoint_on_another_host",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys",
+      "revocation_endpoint": "https://auth.example.com/oauth/v2/revoke",
+      "end_session_endpoint": "https://evil.example.com/x"
+    },
+    "error": true
+  },
+  {
+    "name": "plain_http_endpoint",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "http://auth.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+    },
+    "error": true
+  },
+  {
+    "name": "another_port",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com:8443/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+    },
+    "error": true
+  },
+  {
+    "name": "host_that_starts_the_same",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com.evil.example/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+    },
+    "error": true
+  },
+  {
+    "name": "user_info_before_another_host",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.example.com@evil.example.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+    },
+    "error": true
+  },
+  {
+    "name": "host_with_a_lookalike_letter",
+    "document": {
+      "issuer": "https://auth.example.com",
+      "authorization_endpoint": "https://auth.example.com/oauth/v2/authorize",
+      "token_endpoint": "https://auth.exampl\u0435.com/oauth/v2/token",
+      "jwks_uri": "https://auth.example.com/oauth/v2/keys"
+    },
+    "error": true
+  },
+  {
+    "name": "host_with_a_capital_dotted_i",
+    "document": {
+      "issuer": "https://id.example.com",
+      "authorization_endpoint": "https://id.example.com/a",
+      "token_endpoint": "https://\u0130d.example.com/t",
+      "jwks_uri": "https://id.example.com/k"
+    },
+    "error": true
+  }
+]

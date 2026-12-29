@@ -1,0 +1,163 @@
+[
+  {
+    "name": "all_tokens",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"expires_in\": 900, \"scope\": \"openid\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt",
+    "expires_in": 900
+  },
+  {
+    "name": "no_refresh_token",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"expires_in\": 900, \"scope\": \"openid\", \"id_token\": \"it\"}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "expires_in": 900
+  },
+  {
+    "name": "no_access_token",
+    "status": 200,
+    "body": "{\"token_type\": \"Bearer\", \"expires_in\": 900, \"scope\": \"openid\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "empty_access_token",
+    "status": 200,
+    "body": "{\"access_token\": \"\", \"token_type\": \"Bearer\", \"expires_in\": 900, \"scope\": \"openid\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "access_token_not_text",
+    "status": 200,
+    "body": "{\"access_token\": 1, \"token_type\": \"Bearer\", \"expires_in\": 900, \"scope\": \"openid\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "no_token_type",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"expires_in\": 900, \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "another_token_type",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"DPoP\", \"expires_in\": 900, \"scope\": \"openid\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "lowercase_token_type",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"bearer\", \"expires_in\": 900, \"scope\": \"openid\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt",
+    "expires_in": 900
+  },
+  {
+    "name": "not_json",
+    "status": 200,
+    "body": "<html>",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "a_list",
+    "status": 200,
+    "body": "[]",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "used_code",
+    "status": 400,
+    "body": "{\"error\": \"invalid_grant\", \"error_description\": \"x\"}",
+    "outcome": "invalid_grant"
+  },
+  {
+    "name": "wrong_secret",
+    "status": 401,
+    "body": "{\"error\": \"invalid_client\"}",
+    "outcome": "invalid_client"
+  },
+  {
+    "name": "wrong_secret_with_400",
+    "status": 400,
+    "body": "{\"error\": \"invalid_client\"}",
+    "outcome": "invalid_client"
+  },
+  {
+    "name": "other_oauth_error",
+    "status": 400,
+    "body": "{\"error\": \"invalid_request\"}",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "grant_error_with_500",
+    "status": 500,
+    "body": "{\"error\": \"invalid_grant\"}",
+    "outcome": "unavailable"
+  },
+  {
+    "name": "limited",
+    "status": 429,
+    "body": "{\"error\": \"temporarily_unavailable\"}",
+    "outcome": "unavailable"
+  },
+  {
+    "name": "bad_gateway",
+    "status": 502,
+    "body": "<html>",
+    "outcome": "unavailable"
+  },
+  {
+    "name": "redirect",
+    "status": 302,
+    "body": "",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "bad_request_without_json",
+    "status": 400,
+    "body": "no",
+    "outcome": "unexpected"
+  },
+  {
+    "name": "no_expires_in",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\"}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
+  },
+  {
+    "name": "expires_in_as_text",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\", \"expires_in\": \"900\"}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
+  },
+  {
+    "name": "expires_in_with_a_fraction",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\", \"expires_in\": 900.5}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
+  },
+  {
+    "name": "expires_in_below_zero",
+    "status": 200,
+    "body": "{\"access_token\": \"at\", \"token_type\": \"Bearer\", \"id_token\": \"it\", \"refresh_token\": \"rt\", \"expires_in\": -1}",
+    "outcome": "tokens",
+    "access_token": "at",
+    "id_token": "it",
+    "refresh_token": "rt"
+  }
+]

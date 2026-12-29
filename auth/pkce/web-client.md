@@ -58,7 +58,8 @@ keeps the attempt; otherwise anyone could cancel a sign-in with a link.
 
 The application takes the attempt out of its store in one step, after `check_callback` and before
 `exchange_code`. A callback that the browser sends twice then finds no attempt; sending its code a
-second time would end the sign-in.
+second time would end the sign-in. When `exchange_code` then fails before its request went out, the
+application can call it again with the attempt it still holds, or put the attempt back.
 
 After the sign-in the application gives the browser a new session ID.
 

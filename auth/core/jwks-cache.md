@@ -19,10 +19,16 @@ Rules:
   ended, for all `kid`s together. A lookup in between that needs one fails at once as an unknown key, and its `kid` is not
   remembered as missing. While a fetch is running, a lookup that needs one waits for that fetch and
   takes its answer, and never starts another after it: right after a rotation, many good tokens carry
-  a `kid` that only this fetch brings. While the set is fresh it waits 2 seconds at most, and then fails
-  as "CentarisOne cannot be reached", not as an unknown key: otherwise a key endpoint that hangs lets
-  made-up `kid`s hold every worker of an API. The caller that started the fetch has the same limit
-  where the fetch can go on without it. The first fetch and a fetch after the TTL do not count.
+  a `kid` that only this fetch brings. The first fetch and a fetch after the TTL do not count.
+- While the set is fresh, nobody waits for a fetch that has been running for 2 seconds. The limit
+  counts from the start of the fetch, not of the lookup: a lookup that comes later fails at once.
+  It fails as "CentarisOne cannot be reached", not as an unknown key. Otherwise a key endpoint that
+  hangs lets made-up `kid`s hold every worker of an API. The caller that started the fetch has the
+  same limit where the fetch can go on without it.
+- Neither that limit nor the 10 seconds hold for the check of tokens that just came from the token
+  endpoint: the code or refresh token is used up by then, and nobody else can put a made-up `kid`
+  there. This check waits for the whole fetch, and when the `kid` is still unknown it makes one fetch
+  of its own.
 - A `kid` over 256 bytes is an unknown key without a fetch. The list of `kid`s known to be missing has
   a limit too (about 1000).
 - An answer without one usable RSA key is a failed fetch: the set before it stays. After a failed

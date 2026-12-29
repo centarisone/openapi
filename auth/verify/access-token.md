@@ -24,7 +24,7 @@ permissions[]`) returned, only when **all** of:
 6. `nbf`, when it is there, is a number not later than now.
 7. `sub` and `client_id` are text and not empty; `jti`, `scope` and `sid` are text (`sid` is empty for
    a service account); `iat` is a number. `email`, `name`, `org_id`, `roles` and `permissions` may be
-   absent, but have the right type when they are there.
+   absent, but have the right type when they are there; `null` is a wrong type.
 
 The checks run in this order and the first that fails is the reason. An absent `iss` or `aud`, or an
 `aud` that is a list, fails check 3 or 4. The verifier refuses to be made without an audience.

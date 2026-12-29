@@ -33,7 +33,9 @@ Rules:
   a limit too (about 1000).
 - An answer without one usable RSA key is a failed fetch: the set before it stays. After a failed
   fetch, a lookup in the next second that needs a fetch gets the same failure without one. A failed
-  fetch is not "unknown key": the caller sees that CentarisOne cannot be reached.
+  fetch is not "unknown key": the caller sees that CentarisOne cannot be reached. This holds for the
+  10 seconds too: when the last fetch failed, a lookup in between that needs one fails that way, since
+  nobody knows whether its `kid` is new.
 - One fetch runs at a time. A lookup that the cache can answer never waits for it.
 - Once the TTL has elapsed, the next lookup re-fetches even if the `kid` it wants was already in
   the stale set (rotation may have removed it).

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "plain",
+    "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+    "client_secret": "abcDEF123-_",
+    "authorization": "Basic MTIzNDU2Nzg5MDEyMzQ1Ni1hYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ejAxMjM0NS5hcHAtY2xpZW50LmNlbnRhcmlzb25lLmNvbTphYmNERUYxMjMtXw=="
+  },
+  {
+    "name": "reserved_characters",
+    "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+    "client_secret": "a:b+c/d=e%f&g h",
+    "authorization": "Basic MTIzNDU2Nzg5MDEyMzQ1Ni1hYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ejAxMjM0NS5hcHAtY2xpZW50LmNlbnRhcmlzb25lLmNvbTphJTNBYiUyQmMlMkZkJTNEZSUyNWYlMjZnK2g="
+  },
+  {
+    "name": "not_ascii",
+    "client_id": "1234567890123456-abcdefghijklmnopqrstuvwxyz012345.app-client.centarisone.com",
+    "client_secret": "r\u00e4tsel",
+    "authorization": "Basic MTIzNDU2Nzg5MDEyMzQ1Ni1hYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ejAxMjM0NS5hcHAtY2xpZW50LmNlbnRhcmlzb25lLmNvbTpyJUMzJUE0dHNlbA=="
+  }
+]

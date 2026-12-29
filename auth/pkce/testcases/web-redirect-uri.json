@@ -1,0 +1,92 @@
+[
+  {
+    "name": "https",
+    "redirect_uri": "https://app.example.com/callback",
+    "allowed": true
+  },
+  {
+    "name": "https_with_port",
+    "redirect_uri": "https://app.example.com:8443/callback",
+    "allowed": true
+  },
+  {
+    "name": "https_with_query",
+    "redirect_uri": "https://app.example.com/callback?tenant=1",
+    "allowed": true
+  },
+  {
+    "name": "http_ipv4_loopback",
+    "redirect_uri": "http://127.0.0.1:3000/callback",
+    "allowed": true
+  },
+  {
+    "name": "http_ipv6_loopback",
+    "redirect_uri": "http://[::1]:3000/callback",
+    "allowed": true
+  },
+  {
+    "name": "http_localhost",
+    "redirect_uri": "http://localhost:3000/callback",
+    "allowed": true
+  },
+  {
+    "name": "http_remote_host",
+    "redirect_uri": "http://app.example.com/callback",
+    "allowed": false
+  },
+  {
+    "name": "http_private_address",
+    "redirect_uri": "http://10.0.0.5/callback",
+    "allowed": false
+  },
+  {
+    "name": "host_that_starts_with_localhost",
+    "redirect_uri": "http://localhost.example.com/callback",
+    "allowed": false
+  },
+  {
+    "name": "host_that_starts_with_a_loopback_address",
+    "redirect_uri": "http://127.0.0.1.example.com/callback",
+    "allowed": false
+  },
+  {
+    "name": "fragment",
+    "redirect_uri": "https://app.example.com/callback#x",
+    "allowed": false
+  },
+  {
+    "name": "empty_fragment",
+    "redirect_uri": "https://app.example.com/callback#",
+    "allowed": false
+  },
+  {
+    "name": "user_name",
+    "redirect_uri": "https://user@app.example.com/callback",
+    "allowed": false
+  },
+  {
+    "name": "custom_scheme",
+    "redirect_uri": "myapp://callback",
+    "allowed": false
+  },
+  {
+    "name": "javascript",
+    "redirect_uri": "javascript:alert(1)",
+    "allowed": false
+  },
+  {
+    "name": "no_scheme",
+    "redirect_uri": "app.example.com/callback",
+    "allowed": false
+  },
+  {
+    "name": "not_a_url",
+    "redirect_uri": "not a url",
+    "allowed": false
+  },
+  {
+    "name": "empty",
+    "redirect_uri": "",
+    "allowed": false
+  }
+]

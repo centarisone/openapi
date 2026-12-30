@@ -8,35 +8,36 @@ on:
       - openapi.yaml
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   release-spec:
     name: release please
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Create the CentarisOne app token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          client-id: ${{ secrets.CENTARIS_CLIENT_ID }}
-          private-key: ${{ secrets.CENTARIS_APP_PRIVATE_KEY }}
+          client-id: ${{ secrets.CENTARISONE_CLIENT_ID }}
+          private-key: ${{ secrets.CENTARISONE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
 
       - name: Run release-please
-        uses: googleapis/release-please-action@v5
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           token: ${{ steps.app-token.outputs.token }}
 
   fanout-sdks:
     name: dispatch ${{ matrix.repo }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        # Add the TypeScript, Python, Rust, and Ruby repos here when they exist.
-        # centarisone-go and centarisone-cli are listed before they are created.
         repo:
           - centarisone-go
           - terraform-provider-centarisone
@@ -44,12 +45,13 @@ jobs:
     steps:
       - name: Create an app token scoped to ${{ matrix.repo }}
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          client-id: ${{ secrets.CENTARIS_CLIENT_ID }}
-          private-key: ${{ secrets.CENTARIS_APP_PRIVATE_KEY }}
+          client-id: ${{ secrets.CENTARISONE_CLIENT_ID }}
+          private-key: ${{ secrets.CENTARISONE_APP_PRIVATE_KEY }}
           owner: centarisone
           repositories: ${{ matrix.repo }}
+          permission-contents: write
 
       - name: Post the openapi-updated event
         env:

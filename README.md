@@ -56,7 +56,7 @@ Then open the printed URL.
 ## Lint
 
 ```sh
-npx --yes @redocly/cli lint openapi.yaml
+npx --yes @redocly/cli@2.99.0 lint openapi.yaml
 ```
 
 CI runs the same command on every pull request and on a push to `main` that
